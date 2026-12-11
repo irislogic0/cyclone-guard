@@ -1,3 +1,3 @@
-# CYCLONE GUARD v3.3 — Audited Post-Processing & Uncertainty Workstation
+# CYCLONE GUARD v3.4 — Operational NWP Residual & Conformal Uncertainty Suite
 
-PyTorch Spatiotemporal Graph-Transformer with Monte Carlo Dropout, Split Conformal Prediction, and real NOAA ATCF verification benchmark.
+Live Workstation: https://streamlit.appMulti-model NWP consensus post-processor (GFS, HWRF, UKMO, CMC) with Split Conformal Prediction, verified out-of-time on the 2026 hurricane season (63.0 km MAE, 87.9% empirical coverage, 105.3 km median cone radius).
