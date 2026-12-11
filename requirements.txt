@@ -2,5 +2,4 @@ streamlit
 plotly
 numpy
 pandas
-scikit-learn
-joblib
+torch
