@@ -45,8 +45,6 @@ git clone https://github.com/irislogic0/cyclone-guard
 cd cyclone-guard
 pip install -r requirements.txt
 streamlit run app.py
-```<img width="3900" height="1560" alt="cyclone_guard_results_2026" src="https://github.com/user-attachments/assets/de567ed8-4799-40df-bb6e-b31bef7b6b27" />
-
 
 ### Repository Files
 * `app.py` — Interactive Streamlit workstation with live +24h track correction, dynamic conformal cone mapping, and Selective Abstention Gate.
