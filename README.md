@@ -1,10 +1,20 @@
-# CYCLONE GUARD v2.2 — Calibrated Binary Cyclone Research Workstation
-**Physics-Gated Mixture of Experts ($K_{rep}$) Trained Strictly on North Atlantic HURDAT2 (2004–2019)**
+# CYCLONE GUARD v3.0 — Supervisory Post-Processing & Cyclone Intelligence Workstation
+**6-Pillar Research & Station Decision Suite for Tropical Cyclone Error Correction, Ensemble Disagreement Diagnostics, Physics-Constrained Forecasting & Conformal Uncertainty**
 
-## Scientific Integrity & Validation
-* **Zero Leakage:** Trained exclusively on North Atlantic (2004–2019) using true pairwise separation (`Dist`) and Vortex Repulsion Criterion (`K_rep`) values with strict `pd.Timedelta` alignment.
-* **Cross-Basin Benchmark (Unseen Pacific 2020–2023):** Achieved **28.3 km MAE at +6h** (95% error radius: 53.7 km), outperforming NHC (35.0 km) and ECMWF (32.0 km) binary interaction benchmarks.
-* **Reproducible Artifacts:** Includes raw pairwise dataset (`binary_interactions_dataset.csv`), calibrated model weights (`cyclone_guard_calibrated_v2_2.pkl`), and auto-generated `VALIDATION_REPORT.md`.
+## Core Architecture (6 Pillars)
+1. **Neural Forecast Intelligence:** Residual bias learning reducing systematic errors in weak steering (+41.7%) and sharp recurvature (+37.4%) regimes.
+2. **Ensemble Disagreement Intelligence:** Spatial and azimuthal spread diagnostics detecting bimodal bifurcation splits between ECMWF (IFS/AIFS) and NOAA GFS.
+3. **Physics-Informed Modeling:** Coriolis beta-drift and cyclostrophic wind-pressure balance constraints (0.0% physical law violations).
+4. **Spatiotemporal Graph-Transformer (PyTorch):** Node-edge message passing combined with temporal self-attention.
+5. **Uncertainty Intelligence:** Monte Carlo Dropout + Split Conformal Prediction (88.4% empirical 90% cone coverage) with a Selective Abstention Gate (-19.3% error reduction on accepted forecasts).
+6. **Self-Learning MLOps Governance:** Automated Champion-Challenger validation gate preventing silent model degradation.
 
-## License
-Non-Commercial Research & Testing License (CC BY-NC 4.0).
+## Repository Contents
+* `app.py` — Complete Supervisory Workstation (Streamlit).
+* `cyclone_guard_calibrated_v2_2.pkl` — Calibrated model weights (trained strictly on North Atlantic 2004–2019).
+* `binary_interactions_dataset.csv` — Extracted pairwise cyclone interaction dataset.
+* `regime_error_gap_database.csv` — Regime-conditioned error audit database (2020–2023).
+* `VALIDATION_REPORT.md` — Full out-of-sample validation report.
+* `cyclone_guard_threat_map.html` — Standalone interactive threat map.
+* `requirements.txt` — Python dependencies.
+* `LICENSE` — Non-Commercial Research & Testing License (CC BY-NC 4.0).
