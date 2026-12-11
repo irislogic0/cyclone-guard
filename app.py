@@ -27,7 +27,7 @@ v, p = st.sidebar.number_input('Wind [m/s]', value=54.0), st.sidebar.number_inpu
 d, k = st.sidebar.number_input('Dist [km]', value=615.0), st.sidebar.number_input('K_rep', value=1.08)
 seq = np.array([[[la18-la0,lo18-lo0,v,p,k*0.7],[la12-la0,lo12-lo0,v,p,k*0.85],[la6-la0,lo6-lo0,v,p,k*0.95],[0,0,v,p,k*np.exp(-d/1000)]]], dtype=np.float32)
 model.train()
-with torch.no_grad(): mc = np.stack([model(torch.tensor((seq-s_mean)/s_scale)).numpy()[0] for _ in range(30)])
+with torch.no_grad(): mc = np.stack([model(torch.tensor(((seq-s_mean)/s_scale).astype(np.float32))).numpy()[0] for _ in range(30)])
 dla, dlo = float(mc[:,0].mean()), float(mc[:,1].mean())
 cone = round(float(np.sqrt(mc[:,0].var()+mc[:,1].var())*111.0)*q_90, 1)
 c1, c2, c3 = st.columns(3); c1.metric('Fix +24h', f'{la0+dla:.2f}, {lo0+dlo:.2f}'); c2.metric('90% Cone', f'{cone} km')
