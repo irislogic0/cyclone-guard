@@ -1,10 +1,6 @@
 # 📡 CYCLONE GUARD v3.4 — Multi-Model NWP Residual Post-Processing & Split Conformal Uncertainty (+24h)
 
-[![Live Workstation](https://shields.io)](https://streamlit.app)
-[![Python 3.10+](https://shields.io)](https://python.org)
-[![License: MIT](https://shields.io)](LICENSE)
-
-![CYCLONE GUARD v3.4 Benchmark](cyclone_guard_results_2026.png)
+<img width="3900" height="1560" alt="cyclone_guard_results_2026" src="https://github.com/user-attachments/assets/3aa5ffc0-b2df-42af-b914-e29c6099a90e" />
 
 **CYCLONE GUARD v3.4** is an open-source operational post-processing and uncertainty quantification workstation for **+24h tropical cyclone track guidance** across the North Atlantic (`AL`) and Eastern North Pacific (`EP`) basins.
 
@@ -45,11 +41,12 @@ Using residual weights trained strictly on historical data and conformal quantil
 
 ### Run Locally
 ```bash
-git clone https://github.com
+git clone https://github.com/irislogic0/cyclone-guard
 cd cyclone-guard
 pip install -r requirements.txt
 streamlit run app.py
-```
+```<img width="3900" height="1560" alt="cyclone_guard_results_2026" src="https://github.com/user-attachments/assets/de567ed8-4799-40df-bb6e-b31bef7b6b27" />
+
 
 ### Repository Files
 * `app.py` — Interactive Streamlit workstation with live +24h track correction, dynamic conformal cone mapping, and Selective Abstention Gate.
