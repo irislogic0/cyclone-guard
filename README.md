@@ -96,7 +96,7 @@ streamlit run app.py     # Launch Planetary Crisis Command Center
 
 ### 1. License & Media Terms (`Source-Available Evaluation Only`)
 * **Private Testing Allowed:** Individuals and research institutions may download and execute this software strictly for private, non-commercial testing and scientific evaluation.
-* **Media & Press Coverage:** Journalists, bloggers, and media outlets are welcome to write articles and share screenshots of this demonstrator, **provided they clearly credit the creator (`inlogic9`) and link to this official repository (`https://github.com`)**.
+* **Media & Press Coverage:** Journalists, bloggers, and media outlets are welcome to write articles and share screenshots of this demonstrator, **provided they clearly credit the creator (`irislogic0`) and link to this official repository (`https://github.com/irislogic0/cyclone-guard`)**.
 * **No Public or Commercial Deployment:** Hosting this software publicly, redistributing modified versions, or using it for commercial/operational services without explicit written permission from `inlogic9` is strictly prohibited.
 
 ### 2. Scientific Research Disclaimer (Non-Operational Prototype)
