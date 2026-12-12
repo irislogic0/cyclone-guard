@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use CYCLONE GUARD in scientific research, please cite it as below."
+title: "CYCLONE GUARD v4.0: Conformal Uncertainty Quantification, Basin-Stratified Abstention, and Earth Impact Intelligence for Tropical Cyclones"
+version: 4.0.0
+date-released: 2026-12-12
+authors:
+  - alias: "inlogic9"
+repository-code: "https://github.com"
+keywords:
+  - tropical-cyclone
+  - conformal-prediction
+  - uncertainty-quantification
+  - satellite-meteorology
+  - agricultural-impact
