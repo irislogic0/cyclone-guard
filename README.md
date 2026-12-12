@@ -1,60 +1,39 @@
-# 📡 CYCLONE GUARD v3.4 — Multi-Model NWP Residual Post-Processing & Split Conformal Uncertainty (+24h)
+# CYCLONE GUARD v3.5 — Conformal Uncertainty & Selective Abstention for Tropical Cyclone Tracks
 
-<img width="3900" height="1560" alt="cyclone_guard_results_2026" src="https://github.com/user-attachments/assets/3aa5ffc0-b2df-42af-b914-e29c6099a90e" />
+**CYCLONE GUARD** is a reproducible post-processing and uncertainty quantification layer built on top of multi-model NWP consensus (`GFS/AVNO`, `HWRF`, `UKMO`, `CMC`). It combines **L2-regularized residual track correction**, **Split Conformal Prediction** (distribution-free 90% coverage guarantees), and **basin-stratified abstention gates** (`AL` vs. `EP`) with automated outlier model attribution.
 
-**CYCLONE GUARD v3.4** is an open-source operational post-processing and uncertainty quantification workstation for **+24h tropical cyclone track guidance** across the North Atlantic (`AL`) and Eastern North Pacific (`EP`) basins.
+## 1. Key Verified Results (Strict Out-of-Time Test: `2024–2026`, 425 Archive Storms)
+All metrics below are generated directly by `python train.py` (`Train: 2016–2021` | `Conformal Calibration: 2022–2023` | `Out-of-Time Test: 2024–2026`) with **storm-clustered 95% bootstrap confidence intervals**:
 
-Instead of predicting storm tracks from raw kinematics alone, the framework learns a **residual correction** on top of real-time operational multi-model NWP consensus (`GFS`, `HWRF`, `UKMO`, `CMC` via NOAA ATCF) and calibrates dynamic **90% Split Conformal Prediction cones** scaled by inter-model spread, paired with a **Selective Abstention Gate** for high-risk regimes.
+| Horizon | N Steps | Storms | Raw NWP MAE | CYCLONE GUARD MAE | Δ MAE (95% Cluster CI) | Wilcoxon p | 90% Conformal Coverage | Median Cone Radius | NHC OFCL | HCCA | CLIPER5 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **+12h** | 2,076 | 96 | 43.67 km | **43.46 km** | **-0.21 km** `[-0.78, +0.45]` | `0.0334` | **87.8%** | 70.5 km | 38.02 km | 40.91 km | 78.62 km |
+| **+24h** | 1,963 | 95 | 64.60 km | **62.83 km** | **-1.77 km** `[-2.92, -0.67]` | `<0.0001` | **89.9%** | 118.4 km | 57.21 km | 60.46 km | 161.31 km |
+| **+48h** | 1,670 | 92 | 113.71 km | **110.99 km** | **-2.72 km** `[-5.50, 0.00]` | `<0.0001` | **89.6%** | 215.4 km | 93.07 km | 99.25 km | 350.01 km |
+| **+72h** *(Limit)* | 1,368 | 79 | 168.41 km | 174.79 km | +6.38 km `[+1.46, +11.13]` | `<0.0001` | 98.4% | 374.7 km | 138.85 km | 146.99 km | 525.76 km |
 
----
+> **Operational Scope & Honest Failure Mode (`+72h`):** Linear residual post-processing yields statistically significant gains across the synoptic window (`+12h` to `+48h`) and nearly exact 90% conformal calibration (`89.9%` at `+24h`, `89.6%` at `+48h`). Beyond `+48h`, nonlinear bifurcation dominates track error, defining the system's operational horizon boundary.
 
-## 🔬 Key Scientific & Empirical Results
+## 2. Basin-Stratified Abstention Calibration (`+24h`, `AL` vs. `EP`)
+Because North Atlantic (`AL`) storms undergo mid-latitude recurvature more frequently than Eastern Pacific (`EP`) trade-wind systems, abstention thresholds are calibrated per basin at the **85th percentile** of calibration spread (`2022–2023`):
 
-All metrics below were obtained under strict **temporal out-of-sample protocols** (zero data leakage) using official NOAA/NHC Best Track (`b-deck`) and operational guidance (`a-deck`) archives.
+| Basin | N Test | Calibrated P85 Gate | Abstention Rate | Raw MAE | CG MAE | High-Spread Raw MAE | High-Spread CG MAE | 90% Coverage |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **AL** (North Atlantic) | 723 | `72.2 km` | 9.5% | 63.41 km | **60.35 km** | 96.50 km | **93.76 km** | **90.9%** |
+| **EP** (East Pacific) | 1,240 | `69.6 km` | 12.7% | 65.30 km | **64.28 km** | 99.08 km | **90.82 km** | **89.3%** |
 
-### 1. Multi-Year Clustered Validation in High-Uncertainty Regimes (`2020–2026`)
-To account for temporal autocorrelation within individual storms, evaluation was performed via **Leave-One-Year-Out cross-validation** across **102 independent tropical cyclones** (`N = 511` synoptic steps where inter-model NWP spread exceeds `90 km`):
+## 3. Architecture Ablation Study (`+24h`)
 
-| Method (+24h Horizon, `N = 511` High-Spread Steps across 102 Storms) | Mean Track Error (MAE) | Statistical Significance (Storm-Clustered) |
-| :--- | :---: | :--- |
-| **Raw Multi-Model NWP Consensus (`GFS + HWRF + UKMO + CMC`)** | `95.35 km` | Baseline |
-| **CYCLONE GUARD v3.4 (`Residual Post-Processor`)** | **`90.60 km`** | **`Δ = -4.76 km (-5.0%)`** |
-| **Storm-Level Block Bootstrap 95% CI & Hypothesis Tests** | `[-7.21 km, -2.42 km]` | **Paired t-test `p = 0.0101` \| Wilcoxon `p = 0.0030`** |
+| Architecture Variant | +24h Out-of-Time MAE |
+| :--- | :---: |
+| 1. Raw Multi-Model NWP Consensus (`GFS + HWRF + UKMO + CMC`) | 64.60 km |
+| 2. `SpatiotemporalGraphTransformer` (Deep Neural Baseline) | 63.71 km |
+| **3. CYCLONE GUARD Production (`L2 Residual Ridge`)** | **62.83 km** |
 
-### 2. Blind Out-of-Time Test on the 2026 Hurricane Season (`N = 149` Steps)
-Using residual weights trained strictly on historical data and conformal quantiles ($\hat{q}_{0.90}$) calibrated exclusively on the **2023** season, the model was evaluated blind on **18 storms from the 2026 season**:
-* **Track Error Reduction:** Reduced standalone kinematic baseline MAE from `170.8 km` down to **`63.1 km`** (median: **`54.6 km`**; paired NHC `OFCL` benchmark on `N = 92` common steps: `49.7 km` vs. `63.0 km`).
-* **Conformal Cone Sharpness:** Achieved a median 90% uncertainty radius of **`103.3 km`** (IQR: `81.6–131.2 km`) — sharper than the standard `~115–130 km` operational NHC +24h cone.
-* **Empirical Coverage Stability:** Maintained **`87.2%` empirical coverage** (`130 / 149` fixes enclosed within the 90% cone) three years past the 2023 calibration window, computed strictly as:
-  $$\text{Coverage} = \frac{1}{N} \sum_{i=1}^{N} \mathbb{I}\left(E_i \le R_i\right), \quad R_i = \max\left(30.0,\; 25.0 + 0.85 \cdot \text{Spread}_i\right) \cdot \hat{q}_{0.90}$$
-
----
-
-## ⚠️ Scope & Known Limitations
-* **Track Only (No Intensity / RI Head):** The current model outputs +24h geographic coordinates (`Lat`, `Lon`) and spatial uncertainty cones; it does not forecast maximum sustained winds (`Vmax`) or rapid intensification (`RI`).
-* **Basin Domain:** Trained and calibrated strictly on North Atlantic (`AL`) and Eastern Pacific (`EP`) storms.
-* **NWP Dependency:** Operational v3.4 inference requires active multi-model NWP guidance inputs (`GFS`, `HWRF`, `UKMO`, `CMC`).
-
----
-
-## 🚀 Quickstart & Repository Structure
-
-### Run Locally
+## 4. Quickstart & Full Reproduction
 ```bash
-git clone https://github.com/irislogic0/cyclone-guard
-cd cyclone-guard
 pip install -r requirements.txt
-streamlit run app.py
-
-### Repository Files
-* `app.py` — Interactive Streamlit workstation with live +24h track correction, dynamic conformal cone mapping, and Selective Abstention Gate.
-* `cyclone_guard_v3_4.pkl` — Serialized Ridge residual correctors and 2023-calibrated conformal quantile ($\hat{q}_{0.90}$).
-* `season_2026_verified_benchmark.csv` — Verified out-of-time 2026 season dataset (`N = 149` steps across 18 storms).
-* `cyclone_guard_results_2026.png` — Publication-ready summary figure of clustered error reduction and conformal calibration.
-* `VALIDATION_REPORT.md` — Detailed methodology, ablation history, and statistical audit notes.
-* `train.py` — Reproducible feature engineering and physical coupling utilities.
-
----
-
-## 🤝 Collaboration & Contact
-Open to research collaborations, open-source contributions, or **AI Weather / Uncertainty Quantification** roles — feel free to open a GitHub issue or reach out directly!
+python train.py          # Syncs NOAA/NHC ATCF archive, trains models, generates VALIDATION_REPORT.md
+pytest -q                # Verifies artifact integrity and conformal calibration invariants
+streamlit run app.py     # Launches operational dashboard with live ATCF import & outlier diagnostics
+```
