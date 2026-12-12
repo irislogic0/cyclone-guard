@@ -1,5 +1,11 @@
-streamlit
-plotly
 numpy
 pandas
 scikit-learn
+scipy
+streamlit
+plotly
+s3fs
+xarray
+h5netcdf
+torch
+pytest

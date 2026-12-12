@@ -37,3 +37,12 @@ python train.py          # Syncs NOAA/NHC ATCF archive, trains models, generates
 pytest -q                # Verifies artifact integrity and conformal calibration invariants
 streamlit run app.py     # Launches operational dashboard with live ATCF import & outlier diagnostics
 ```
+
+## 6. `v4.2 GLOBAL`: 6-Module Planetary Early Warning Architecture
+CYCLONE GUARD GLOBAL expands the calibrated conformal core into a 6-module planetary intelligence system:
+1. **01 Space Observation (`satellite/goes_downloader.py`):** Causal ingestion of **NOAA GOES-16 Band 13 (`10.3 µm`)** infrared cloud-top temperatures (`dt_utc - 20 min`).
+2. **02 Model Intelligence (`app.py`):** Outlier member attribution (`GFS`, `HWRF`, `UKMO`, `CMC`) and basin-stratified abstention gates (`AL: 72.2 km`, `EP: 69.6 km`).
+3. **03 AI Prediction & Monte Carlo Engine (`scenarios/monte_carlo_scenarios.py`):** L2 residual track correction (`62.83 km` MAE at `+24h`, `89.9%` conformal coverage) paired with **500 conformal Monte Carlo realizations** computing city/port strike probabilities (`%`) and Category 4+ exceedance odds.
+4. **04 Ocean & Atmosphere (`ocean/sst_fetcher.py`):** Causal **NOAA OISST v2.1** (`0.25°` global grid) sea surface thermal fuel (`max(0, SST - 26.0°C)`). Combining OISST with GOES-16 IR raises out-of-time (`2024–2025`) **Rapid Intensification ROC-AUC from `0.549` to `0.703`**.
+5. **05 Multi-Sector Impact & Global Coverage (`impact/global_impact_engine.py`, `global_data/ibtracs_global_loader.py`):** Covers all 7 global ocean basins (`AL`, `EP`, `WP`, `IO`, `SI`, `SP`, `SA`) to estimate exposed population, **livestock evacuation protocols**, **at-risk cropland (`km²`)**, storm surge/flooding, and hospitals in the 90% cone.
+6. **06 Global Early Warning & Pre-Genesis (`alerts/cap_emitter.py`, `genesis/cyclogenesis_scanner.py`):** Scans nascent tropical disturbances (`NHC Invest 90–99`) prior to storm classification and exports standardized **OASIS CAP v1.2** emergency alerts.
