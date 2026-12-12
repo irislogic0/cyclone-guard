@@ -2,6 +2,16 @@
 
 **CYCLONE GUARD** is a reproducible post-processing and uncertainty quantification layer built on top of multi-model NWP consensus (`GFS/AVNO`, `HWRF`, `UKMO`, `CMC`). It combines **L2-regularized residual track correction**, **Split Conformal Prediction** (distribution-free 90% coverage guarantees), and **basin-stratified abstention gates** (`AL` vs. `EP`) with automated outlier model attribution.
 
+## License, Media Attribution & Scientific Disclaimer
+
+### 1. License & Media Terms (`Source-Available Evaluation Only`)
+* **Private Testing Allowed:** Individuals and research institutions may download and execute this software strictly for private, non-commercial testing and scientific evaluation.
+* **Media & Press Coverage:** Journalists, bloggers, and media outlets are welcome to write articles and share screenshots of this demonstrator, **provided they clearly credit the creator (`inlogic9`) and link to this official repository (`https://github.com`)**.
+* **No Public or Commercial Deployment:** Hosting this software publicly, redistributing modified versions, or using it for commercial/operational services without explicit written permission from `inlogic9` is strictly prohibited.
+
+### 2. Scientific Research Disclaimer (Non-Operational Prototype)
+**CYCLONE GUARD GLOBAL** is strictly an independent academic and engineering research prototype created for scientific experimentation, uncertainty quantification, and educational demonstration. It is **not** an official meteorological agency, government warning center, or life-safety service, and is not affiliated with NOAA, NASA, NHC, or WMO. All forecasts, Monte Carlo simulations, impact estimates, and `CAP v1.2` (`status: Exercise`) outputs are experimental and **must not** be used for operational emergency management, navigation, or public evacuation decisions. During real tropical cyclone threats, always rely exclusively on official advisories issued by authorized national meteorological and civil protection authorities.
+
 ## 1. Key Verified Results (Strict Out-of-Time Test: `2024–2026`, 425 Archive Storms)
 All metrics below are generated directly by `python train.py` (`Train: 2016–2021` | `Conformal Calibration: 2022–2023` | `Out-of-Time Test: 2024–2026`) with **storm-clustered 95% bootstrap confidence intervals**:
 
