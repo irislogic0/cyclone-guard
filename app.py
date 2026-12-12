@@ -323,7 +323,7 @@ st.markdown("""
 <div style="background-color:#131a2a; border:1px solid #334155; padding:16px 20px; border-radius:8px; font-size:0.85rem; color:#cbd5e1; line-height:1.5;">
 <b>⚠️ SCIENTIFIC RESEARCH DISCLAIMER & LICENSE NOTICE (NON-OPERATIONAL PROTOTYPE):</b><br>
 <b>CYCLONE GUARD GLOBAL</b> is an independent academic and engineering research prototype developed strictly for scientific evaluation, uncertainty quantification, and educational demonstration. It is <b>not</b> an official meteorological agency, government warning center, or life-safety service (not affiliated with NOAA, NASA, NHC, or WMO). Experimental outputs, Monte Carlo scenarios, and <code>CAP v1.2 (Exercise)</code> exports <b>must not</b> be used for operational evacuation or navigation decisions. Always follow official national meteorological advisories.<br><br>
-<b>© 2026 inlogic9 — Evaluation & Media Terms:</b> Private testing is permitted. Public hosting, redistribution, or commercial use without explicit permission from <b>inlogic9</b> is prohibited. Media coverage and screenshots are permitted provided explicit attribution is given to <b>irislogic0</b> with a link to <code>https://github.com/irislogic0/cyclone-guard</code>.<br>
+<b>© 2026 irislogic0 — Evaluation & Media Terms:</b> Private testing is permitted. Public hosting, redistribution, or commercial use without explicit permission from <b>irislogic0</b> is prohibited. Media coverage and screenshots are permitted provided explicit attribution is given to <b>irislogic0</b> with a link to <code>https://github.com/irislogic0/cyclone-guard</code>.<br>
 </div>
 """, unsafe_allow_html=True)
 
