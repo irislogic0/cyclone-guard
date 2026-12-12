@@ -25,9 +25,16 @@ st.markdown("""
     .stApp { background-color: #0b0f19; color: #e2e8f0; }
     div[data-testid="stMetric"] {
         background-color: #131a2a;
-        border: 1px solid #1e293b;
+        border: 1px solid #2d3b55;
         padding: 14px 16px;
         border-radius: 10px;
+    }
+    div[data-testid="stMetricLabel"] p, label p {
+        color: #cbd5e1 !important;
+        font-weight: 600 !important;
+    }
+    div[data-testid="stMetricValue"] div {
+        color: #f8fafc !important;
     }
     .alert-box {
         background: linear-gradient(135deg, #2a0d14 0%, #161b2c 100%);
@@ -231,7 +238,7 @@ with tab_cmd:
         cone_lons = cg_lon + (cone_90 / (111.32 * max(0.15, np.cos(np.radians(cg_lat))))) * np.cos(theta)
 
         fig = go.Figure()
-        fig.add_trace(go.Scattermapbox(
+        fig.add_trace(go.Scattermap(
             lat=scenarios["scen_lats"], lon=scenarios["scen_lons"],
             mode="markers", name="500 Monte Carlo Scenarios",
             marker=dict(
@@ -241,27 +248,27 @@ with tab_cmd:
             ),
             text=[f"Scenario Wind: {w:.0f} kt" for w in scenarios["scen_winds_kt"]]
         ))
-        fig.add_trace(go.Scattermapbox(
+        fig.add_trace(go.Scattermap(
             lat=cone_lats, lon=cone_lons, mode="lines", name="90% Conformal Cone",
             line=dict(color="#ef4444", width=3)
         ))
-        fig.add_trace(go.Scattermapbox(
+        fig.add_trace(go.Scattermap(
             lat=[v[0] for v in model_pts.values()], lon=[v[1] for v in model_pts.values()],
             mode="markers+text", text=list(model_pts.keys()), textposition="top center",
             name="Supercomputer Models (NWP)", marker=dict(size=10, color="#38bdf8")
         ))
-        fig.add_trace(go.Scattermapbox(
+        fig.add_trace(go.Scattermap(
             lat=[case["lat0"], cg_lat], lon=[case["lon0"], cg_lon], mode="lines+markers",
             name="CYCLONE GUARD Corrected Track", line=dict(color="#ffffff", width=3),
             marker=dict(size=12, color="#facc15")
         ))
-        fig.add_trace(go.Scattermapbox(
+        fig.add_trace(go.Scattermap(
             lat=[case["target_lat"]], lon=[case["target_lon"]], mode="markers+text",
             text=[case["target_name"]], textposition="bottom center",
             name="Target City / Port", marker=dict(size=13, color="#22c55e")
         ))
         fig.update_layout(
-            mapbox=dict(style="carto-darkmatter", center=dict(lat=cg_lat, lon=cg_lon), zoom=4.8),
+            map=dict(style="carto-darkmatter", center=dict(lat=cg_lat, lon=cg_lon), zoom=4.8),
             height=520, margin=dict(l=0, r=0, t=0, b=0),
             legend=dict(yanchor="top", y=0.99, xanchor="left", x=0.01, bgcolor="rgba(11,15,25,0.75)")
         )
