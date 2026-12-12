@@ -1,11 +1,11 @@
 CYCLONE GUARD GLOBAL — Source-Available Evaluation & Media License
-Copyright (c) 2026 inlogic9. All Rights Reserved.
+Copyright (c) 2026 irislogic0. All Rights Reserved.
 1. GRANT OF PRIVATE EVALUATION LICENSE
 Permission is hereby granted to any individual or research institution to view, download, and execute this software and its associated documentation files (the "Software") strictly for private, internal testing, academic review, and non-commercial evaluation purposes.
 2. PRESS AND MEDIA COVERAGE PERMISSION (MANDATORY ATTRIBUTION)
 Journalists, bloggers, researchers, and media outlets are permitted to write articles, reviews, or news reports about the Software and include screenshots or visual outputs from the official demonstrator, PROVIDED THAT:
-a) They clearly and prominently credit the author by username ("inlogic9") as the creator of CYCLONE GUARD GLOBAL; and
-b) They include a direct link or reference to the official repository (https://github.com/inlogic9/cyclone-guard).
+a) They clearly and prominently credit the author by username ("irislogic0") as the creator of CYCLONE GUARD GLOBAL; and
+b) They include a direct link or reference to the official repository (https://github.com/irislogic0/cyclone-guard).
 3. RESTRICTIONS (NO PUBLIC DEPLOYMENT OR COMMERCIAL USE WITHOUT PERMISSION)
 Without the prior explicit written consent of the Copyright Holder (irislogic0), you are strictly prohibited from:
 a) Publicly deploying, hosting, or making the Software (or any service powered by the Software) accessible to third parties over a network or the internet;
@@ -13,6 +13,8 @@ b) Distributing, sublicensing, publishing, or sharing copies or derivative works
 c) Using the Software, its outputs, or its methodologies for any commercial, operational, or revenue-generating purpose;
 d) Removing or altering any copyright notices, disclaimers, or attribution headers.
 4. RESERVATION OF RIGHTS
-All rights not expressly granted under Sections 1 and 2 are reserved exclusively by the Copyright Holder. For commercial licensing, public deployment permissions, or formal research partnerships, please contact the Copyright Holder (inlogic9) directly via the official repository.
+All rights not expressly granted under Sections 1 and 2 are reserved exclusively by the Copyright Holder. For commercial licensing, public deployment permissions, or formal research partnerships, please contact the Copyright Holder (irislogic0) directly via the official repository.
 5. DISCLAIMER OF WARRANTY
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+6. SCIENTIFIC RESEARCH & NON-OPERATIONAL SAFETY DISCLAIMER
+CYCLONE GUARD GLOBAL is strictly an independent academic and engineering research prototype developed for scientific experimentation, uncertainty quantification, and educational demonstration. It is NOT an official meteorological agency, government warning center, or life-safety service, and is not affiliated with NOAA, NASA, NHC, or WMO. All forecasts, Monte Carlo simulations, impact estimates, and CAP v1.2 outputs are experimental and MUST NOT be used for operational emergency management, navigation, or public evacuation decisions. During real tropical cyclone threats, always rely exclusively on official advisories issued by authorized national meteorological and civil protection authorities.
