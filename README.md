@@ -2,16 +2,6 @@
 
 **CYCLONE GUARD** is a reproducible post-processing and uncertainty quantification layer built on top of multi-model NWP consensus (`GFS/AVNO`, `HWRF`, `UKMO`, `CMC`). It combines **L2-regularized residual track correction**, **Split Conformal Prediction** (distribution-free 90% coverage guarantees), and **basin-stratified abstention gates** (`AL` vs. `EP`) with automated outlier model attribution.
 
-## License, Media Attribution & Scientific Disclaimer
-
-### 1. License & Media Terms (`Source-Available Evaluation Only`)
-* **Private Testing Allowed:** Individuals and research institutions may download and execute this software strictly for private, non-commercial testing and scientific evaluation.
-* **Media & Press Coverage:** Journalists, bloggers, and media outlets are welcome to write articles and share screenshots of this demonstrator, **provided they clearly credit the creator (`inlogic9`) and link to this official repository (`https://github.com`)**.
-* **No Public or Commercial Deployment:** Hosting this software publicly, redistributing modified versions, or using it for commercial/operational services without explicit written permission from `inlogic9` is strictly prohibited.
-
-### 2. Scientific Research Disclaimer (Non-Operational Prototype)
-**CYCLONE GUARD GLOBAL** is strictly an independent academic and engineering research prototype created for scientific experimentation, uncertainty quantification, and educational demonstration. It is **not** an official meteorological agency, government warning center, or life-safety service, and is not affiliated with NOAA, NASA, NHC, or WMO. All forecasts, Monte Carlo simulations, impact estimates, and `CAP v1.2` (`status: Exercise`) outputs are experimental and **must not** be used for operational emergency management, navigation, or public evacuation decisions. During real tropical cyclone threats, always rely exclusively on official advisories issued by authorized national meteorological and civil protection authorities.
-
 ## 1. Key Verified Results (Strict Out-of-Time Test: `2024–2026`, 425 Archive Storms)
 All metrics below are generated directly by `python train.py` (`Train: 2016–2021` | `Conformal Calibration: 2022–2023` | `Out-of-Time Test: 2024–2026`) with **storm-clustered 95% bootstrap confidence intervals**:
 
@@ -56,3 +46,13 @@ CYCLONE GUARD GLOBAL expands the calibrated conformal core into a 6-module plane
 4. **04 Ocean & Atmosphere (`ocean/sst_fetcher.py`):** Causal **NOAA OISST v2.1** (`0.25°` global grid) sea surface thermal fuel (`max(0, SST - 26.0°C)`). Combining OISST with GOES-16 IR raises out-of-time (`2024–2025`) **Rapid Intensification ROC-AUC from `0.549` to `0.703`**.
 5. **05 Multi-Sector Impact & Global Coverage (`impact/global_impact_engine.py`, `global_data/ibtracs_global_loader.py`):** Covers all 7 global ocean basins (`AL`, `EP`, `WP`, `IO`, `SI`, `SP`, `SA`) to estimate exposed population, **livestock evacuation protocols**, **at-risk cropland (`km²`)**, storm surge/flooding, and hospitals in the 90% cone.
 6. **06 Global Early Warning & Pre-Genesis (`alerts/cap_emitter.py`, `genesis/cyclogenesis_scanner.py`):** Scans nascent tropical disturbances (`NHC Invest 90–99`) prior to storm classification and exports standardized **OASIS CAP v1.2** emergency alerts.
+
+7. ## License, Media Attribution & Scientific Disclaimer
+
+### 1. License & Media Terms (`Source-Available Evaluation Only`)
+* **Private Testing Allowed:** Individuals and research institutions may download and execute this software strictly for private, non-commercial testing and scientific evaluation.
+* **Media & Press Coverage:** Journalists, bloggers, and media outlets are welcome to write articles and share screenshots of this demonstrator, **provided they clearly credit the creator (`inlogic9`) and link to this official repository (`https://github.com`)**.
+* **No Public or Commercial Deployment:** Hosting this software publicly, redistributing modified versions, or using it for commercial/operational services without explicit written permission from `inlogic9` is strictly prohibited.
+
+### 2. Scientific Research Disclaimer (Non-Operational Prototype)
+**CYCLONE GUARD GLOBAL** is strictly an independent academic and engineering research prototype created for scientific experimentation, uncertainty quantification, and educational demonstration. It is **not** an official meteorological agency, government warning center, or life-safety service, and is not affiliated with NOAA, NASA, NHC, or WMO. All forecasts, Monte Carlo simulations, impact estimates, and `CAP v1.2` (`status: Exercise`) outputs are experimental and **must not** be used for operational emergency management, navigation, or public evacuation decisions. During real tropical cyclone threats, always rely exclusively on official advisories issued by authorized national meteorological and civil protection authorities.
